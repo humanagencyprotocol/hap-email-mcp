@@ -148,7 +148,7 @@ export async function get_attachment(db: Db, args: Record<string, any>) {
   const { message_id, sha256, index } = args;
   if (typeof message_id !== "string" || !message_id) throw new Error("message_id is required");
 
-  const message = await db.get(`SELECT id FROM messages WHERE id = ?`, [message_id]);
+  const message = await db.get<{ id: string; received_at: string }>(`SELECT id, received_at FROM messages WHERE id = ?`, [message_id]);
   if (!message) throw new Error(`Unknown message id: ${message_id}`);
 
   if (sha256 !== undefined && index !== undefined) {
@@ -178,6 +178,8 @@ export async function get_attachment(db: Db, args: Record<string, any>) {
 
   return {
     message_id,
+    // The date of the message the file belongs to.
+    received_at: message.received_at,
     filename: row.filename,
     contentType: row.content_type,
     size: row.size,

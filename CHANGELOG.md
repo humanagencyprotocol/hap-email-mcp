@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.3
+
+- `get_attachment` also returns `received_at`, the date of the message the file belongs to (same format as `get_message`).
+
 ## 0.5.2
 
 - Attachments up to 18 MB per file. Large attachments no longer drop the connection.

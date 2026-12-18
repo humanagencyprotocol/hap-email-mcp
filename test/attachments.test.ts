@@ -197,6 +197,18 @@ describe("get_attachment", () => {
     expect(Buffer.from(result.contentBase64, "base64").toString("utf8")).toBe("second content");
   });
 
+  it("returns the message date next to the file, equal to get_message's date", async () => {
+    const sent = await sendWithTwoAttachments();
+    const msg = (await callTool(db, "simulation", "get_message", { id: sent.id })) as any;
+    for (const sel of [{ index: 0 }, { sha256: sent.attachments[1].sha256 }]) {
+      const result = (await callTool(db, "simulation", "get_attachment", { message_id: sent.id, ...sel })) as any;
+      expect(result.received_at).toBe(msg.received_at);
+      expect(Number.isNaN(Date.parse(result.received_at))).toBe(false);
+      expect(result.message_id).toBe(sent.id); // existing fields unchanged
+      expect(typeof result.contentBase64).toBe("string");
+    }
+  });
+
   it("refuses an unknown message id", async () => {
     await expect(callTool(db, "simulation", "get_attachment", { message_id: "nope", index: 0 })).rejects.toThrow(/Unknown message id/);
   });

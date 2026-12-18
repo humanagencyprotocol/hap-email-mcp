@@ -176,7 +176,8 @@ async function get_attachment(c: GmailClient, args: Record<string, any>) {
   if (typeof message_id !== "string" || !message_id) throw new Error("message_id is required");
   if (sha256 !== undefined && index !== undefined) throw new Error("give either sha256 or index, not both");
   if (sha256 === undefined && index === undefined) throw new Error("give sha256 or index to select an attachment");
-  const atts = await attachmentsMeta(c, await c.getFull(message_id));
+  const full = await c.getFull(message_id);
+  const atts = await attachmentsMeta(c, full);
   let a;
   if (sha256 !== undefined) {
     if (typeof sha256 !== "string" || !sha256) throw new Error("sha256 must be a string");
@@ -187,7 +188,7 @@ async function get_attachment(c: GmailClient, args: Record<string, any>) {
     a = atts[index];
     if (!a) throw new Error(`No attachment at index ${index} on message ${message_id}`);
   }
-  return { message_id, filename: a.filename, contentType: a.contentType, size: a.size, sha256: a.sha256, contentBase64: a.bytes.toString("base64") };
+  return { message_id, received_at: iso(full.internalDate), filename: a.filename, contentType: a.contentType, size: a.size, sha256: a.sha256, contentBase64: a.bytes.toString("base64") };
 }
 
 function emailList(value: unknown, field: string, allowEmpty = false): string[] {

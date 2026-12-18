@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.3
 
 - `get_attachment` also returns `received_at`, the date of the message the file belongs to (same format as `get_message`).
 

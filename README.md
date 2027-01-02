@@ -1,15 +1,16 @@
 # HAP Email MCP Server
 
-An email **simulator** for AI agents, built as an [MCP](https://modelcontextprotocol.io)
+An email connector for AI agents: a simulated inbox by default, or a real Gmail mailbox in live mode. Built as an [MCP](https://modelcontextprotocol.io)
 server and gated through the [Human Agency Protocol](https://humanagencyprotocol.org).
 
-> **@humanagencyp/email-mcp** — on npm (0.5.2)
+> **@humanagencyp/email-mcp** — on npm
 
 ---
 
 ## What It Does
 
-A simulated inbox the agent reads and replies to. Real (renamed) customer
+In simulation mode (the default; for live mode see [below](#simulation-mode)):
+a simulated inbox the agent reads and replies to. Real (renamed) customer
 requests are loaded into the inbox; the agent under test reads them and sends
 replies. **Nothing leaves the laptop** — there is no outbound mail transport,
 no real mailbox, no network call on `send_message`.
@@ -195,7 +196,7 @@ refusals, reference_replies }` — the **only** place `reference_replies`
 ## HAP Profile
 
 This server is gated through the `email` profile
-(`github.com/humanagencyprotocol/hap-profiles/email@0.11`):
+(`github.com/humanagencyprotocol/hap-profiles/email`):
 
 - **Action types** — `delete`, `send`, `setup`
 - **Bounds** — `read_access`, `recipient_max`, `send_daily_max`, `setup_daily_max`
